@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pacman Design Study</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <span class="hero-tag">Design Study</span>
+        <h1>Pacman-inspired UI mockup</h1>
+        <p>
+          Pixel-perfect canvas, responsive layouts, and refreshed visual/audio assets that echo the
+          original arcade spirit while fitting modern web canvas dimensions.
+        </p>
+        <div class="hero-actions">
+          <button id="play-theme" aria-pressed="false">Play Theme Loop</button>
+          <button id="play-chomp">Play Chomp</button>
+        </div>
+      </header>
+
+      <main class="gameplay-grid">
+        <section class="canvas-panel" aria-label="Live mockup canvas">
+          <div class="canvas-frame">
+            <canvas id="pacman-canvas" width="640" height="640" aria-label="Maze preview"></canvas>
+            <div class="canvas-annotation">
+              <span class="status-dot"></span>
+              Live mock feed
+            </div>
+          </div>
+        </section>
+
+        <section class="info-panel">
+          <div class="stat-strip">
+            <div>
+              <span class="label">SCORE</span>
+              <strong id="score-display">000000</strong>
+            </div>
+            <div>
+              <span class="label">LIVES</span>
+              <strong>3</strong>
+            </div>
+            <div>
+              <span class="label">LEVEL</span>
+              <strong>02</strong>
+            </div>
+          </div>
+
+          <div class="sprite-showcase">
+            <header>
+              <h2>Spritesheet</h2>
+              <p>Reusable frames for Pacman slashes, pellets, and ghosts.</p>
+            </header>
+            <div class="sprites">
+              <div class="sprite sprite-pacman" aria-label="Pacman sprite"></div>
+              <div class="sprite sprite-pellet" aria-label="Pellet sprite"></div>
+              <div class="sprite sprite-ghost" aria-label="Ghost sprite"></div>
+            </div>
+            <div class="sheet-preview" aria-label="Spritesheet overview"></div>
+          </div>
+
+          <div class="mockup-library">
+            <header>
+              <h2>Responsive mockups</h2>
+              <p>Adapted layouts that keep the arcade feel from desktop to mobile.</p>
+            </header>
+            <div class="mockup-grid">
+              <article class="mockup-card">
+                <h3>Desktop canvas</h3>
+                <p class="mockup-meta">Full HUD, grid detail, scoreboard overlay.</p>
+                <div class="mockup-preview desktop"></div>
+              </article>
+              <article class="mockup-card">
+                <h3>Tablet layout</h3>
+                <p class="mockup-meta">Split column HUD with quick stats.</p>
+                <div class="mockup-preview tablet"></div>
+              </article>
+              <article class="mockup-card">
+                <h3>Mobile flow</h3>
+                <p class="mockup-meta">Touch cues, stacked info, animated guide.</p>
+                <div class="mockup-preview mobile"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="scripts/app.js"></script>
+  </body>
+</html>

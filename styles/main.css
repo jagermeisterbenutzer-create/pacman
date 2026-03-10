@@ -1,0 +1,313 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;600&display=swap");
+
+:root {
+  --bg: #050b17;
+  --panel: rgba(21, 78, 145, 0.35);
+  --accent: #fcca46;
+  --accent-strong: #2dd4bf;
+  --muted: rgba(255, 255, 255, 0.75);
+  --grid: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  background: radial-gradient(circle at 20% -10%, rgba(255, 255, 255, 0.15), transparent 50%),
+    radial-gradient(circle at 80% 0%, rgba(45, 212, 191, 0.2), transparent 45%), #050b17;
+  color: white;
+}
+
+.app-shell {
+  padding: 3rem clamp(1.5rem, 3vw, 3rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.hero {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.4));
+  box-shadow: 0 20px 45px rgba(5, 11, 23, 0.6);
+  backdrop-filter: blur(30px);
+}
+
+.hero-tag {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.7rem;
+  letter-spacing: 0.4rem;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero h1 {
+  margin: 0.5rem 0;
+  font-size: clamp(2.75rem, 4vw, 3.75rem);
+  line-height: 1.05;
+}
+
+.hero p {
+  max-width: 640px;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.hero-actions button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04rem;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  background: linear-gradient(120deg, #0284c7, #0ea5e9);
+  color: #fff;
+  box-shadow: 0 15px 30px rgba(4, 120, 87, 0.25);
+}
+
+.hero-actions button:active {
+  transform: translateY(1px);
+  box-shadow: 0 10px 20px rgba(4, 120, 87, 0.2);
+}
+
+.gameplay-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) 420px;
+}
+
+.canvas-panel {
+  background: rgba(5, 11, 23, 0.85);
+  padding: 1.5rem;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.canvas-frame {
+  position: relative;
+  border-radius: 26px;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+}
+
+canvas {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.5), rgba(2, 6, 23, 0.9));
+}
+
+.canvas-annotation {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.status-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+.info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.stat-strip {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-strip .label {
+  font-size: 0.7rem;
+  letter-spacing: 0.4rem;
+  text-transform: uppercase;
+  display: block;
+  color: var(--muted);
+}
+
+.stat-strip strong {
+  display: block;
+  font-size: 1.45rem;
+  font-family: "Press Start 2P", cursive;
+}
+
+.sprite-showcase {
+  border-radius: 26px;
+  padding: 1.5rem;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sprite-showcase header {
+  margin-bottom: 1rem;
+}
+
+.sprite-showcase h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.sprite-showcase p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.sheet-preview {
+  margin-top: 1rem;
+  height: 90px;
+  border-radius: 18px;
+  background-image: conic-gradient(from 180deg at 50% 50%, #f97316 0 90deg, #facc15 90deg 180deg, #22c55e 180deg 270deg, #3b82f6 270deg 360deg);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  position: relative;
+}
+
+.sheet-preview::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.sprites {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.sprite {
+  height: 80px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sprite::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 60%);
+  animation: shine 1.6s linear infinite;
+}
+
+.sprite-pacman {
+  background: radial-gradient(circle at 30% 30%, #ffd800, #f97316 60%);
+}
+
+.sprite-pellet {
+  background: radial-gradient(circle, #fef3c7 35%, rgba(254, 243, 199, 0.1));
+}
+
+.sprite-ghost {
+  background: radial-gradient(circle at 30% 20%, #38bdf8, #6366f1 60%);
+}
+
+.mockup-library {
+  border-radius: 26px;
+  padding: 1.5rem;
+  background: rgba(5, 11, 23, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mockup-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.mockup-card {
+  background: rgba(15, 23, 42, 0.8);
+  padding: 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.mockup-preview {
+  height: 140px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.5);
+}
+
+.mockup-preview.desktop {
+  background-image: linear-gradient(120deg, rgba(14, 165, 233, 0.2), rgba(248, 113, 113, 0.2)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect width='400' height='200' fill='none' stroke='%23f8fafc' stroke-width='4' stroke-dasharray='20 10'/%3E%3C/svg%3E");
+}
+
+.mockup-preview.tablet {
+  background-image: linear-gradient(120deg, rgba(93, 230, 255, 0.25), rgba(251, 191, 36, 0.25)),
+    radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.2), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Crect width='300' height='180' fill='none' stroke='%23f8fafc' stroke-width='3' stroke-dasharray='8 6'/%3E%3C/svg%3E");
+}
+
+.mockup-preview.mobile {
+  background-image: linear-gradient(120deg, rgba(59, 130, 246, 0.3), rgba(16, 185, 129, 0.25)),
+    repeating-linear-gradient(135deg, transparent, transparent 8px, rgba(255, 255, 255, 0.12) 8px, rgba(255, 255, 255, 0.12) 16px);
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (max-width: 1100px) {
+  .gameplay-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-actions {
+    flex-direction: column;
+  }
+}
